@@ -5,3 +5,11 @@ The engine loads every asset straight from the player's install through its own 
 ## ADR 0002: Asset check runs inside Godot
 
 The asset check is the engine itself, started headless with a check flag. Images and sounds then load through Godot's own runtime loaders, the same ones the game uses, instead of a separate tool's decoders. The check therefore needs Godot installed; format logic that does not need Godot is covered by unit tests that run anywhere.
+
+## ADR 0003: Ships move by a kinematic model fed by the physics definition
+
+In the map sandbox, a ship turns toward its target at its physics definition's `yawRotationRate`, banks up
+to its `maxRoll`, travels at its `impulseSpeed`, and stops at the target. The engine does not reproduce
+the game's flight controller (inertia and the `shp_`/`sy_`/`sp_` coefficients). The simple model lets ships
+move in the first milestone with a live world. It can be replaced later without changing the scene.
+Rejected: reverse-engineering the flight controller first, and pathfinding first.

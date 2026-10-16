@@ -1,3 +1,7 @@
 ## ADR 0001: Read original files at runtime
 
 The engine loads every asset straight from the player's install through its own readers, each time it needs it, instead of converting the install into Godot resources first. One code path means the asset check tests exactly what the game runs, and nothing derived from the game's data is written to disk. A cache can be added later if load times demand it.
+
+## ADR 0002: Asset check runs inside Godot
+
+The asset check is the engine itself, started headless with a check flag. Images and sounds then load through Godot's own runtime loaders, the same ones the game uses, instead of a separate tool's decoders. The check therefore needs Godot installed; format logic that does not need Godot is covered by unit tests that run anywhere.

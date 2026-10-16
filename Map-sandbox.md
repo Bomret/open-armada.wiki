@@ -1,3 +1,4 @@
+
 # Map sandbox
 
 The map sandbox opens one map of your Armada install as a live 3D scene. You can look around the map,
@@ -28,7 +29,8 @@ environment variable can replace `--game`.
   every edge. Press Esc to release the cursor until the window gains focus again.
 - Select a unit with a left click, or several with a box drag. A selected unit shows a highlight and its
   name.
-- Right-click a point to send the selected ships there. Stations do not move.
+- Right-click a point to send the selected ships there. A point outside the map sends them to the nearest
+  point of the map's edge. Stations do not move.
 
 ## Values read from the install
 
@@ -44,4 +46,4 @@ These parts are stand-ins until the game's own behavior is known:
 - The rock motion in asteroid fields: each rock spins and circles the field's center. The game simulates
   gravity between the rocks.
 - Ships move by a simple model. They pass through planets and each other.
-- A move order aimed outside the map's bounds is not limited to the map.
+- A move order aimed outside the map goes to the nearest point of the map's edge.

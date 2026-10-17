@@ -21,3 +21,10 @@ Units in the map sandbox fight. A right-click on a hostile unit orders the selec
 The fight follows the rules in `docs/combat-rules.md` (ADR 0004): hits, shield loss, crew loss, ship system damage, repair, derelict units, and destruction. Combat values come from the install's object definitions. The sandbox draws each shot with the sprite its ordnance names and plays the weapon and explosion sounds. A readout of the selected units shows shields, crew, alert stance, and the hit points of the five ship systems.
 
 The sandbox covers beam weapons and torpedo launchers. Special weapons and boarding are not covered.
+
+## Combat repair: explosions, sprite nodes, and combat sound
+
+A destroyed unit in the map sandbox shows its explosion. The explosion model holds no meshes. Its look comes from sprite nodes: sprites that the install's sprite tables attach to model nodes by name, through `@sprite_node` lines. The engine draws sprite nodes on every model it builds, so ship lights and the explosion's fireball appear in the sandbox and in the asset browser's model preview. The rocks of asteroid fields draw their sprite nodes too, and the field's draw box grows to hold them.
+A sprite node has a size, a colour, and a sprite with its own flipbook and blend. Its node animation switches it on and off or changes its colour. On a model the node animations loop, and an explosion plays them once from the moment of destruction.
+
+Fire and explosion sounds share one falloff, and from the camera's opening distance a combat sound stays audible. The install holds neither the game's explosion timing nor its sound falloff, so both are stand-ins.

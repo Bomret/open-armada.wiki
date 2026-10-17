@@ -11,7 +11,7 @@ Every file of the install, loose files and archive members (`assets.zfs::a.odf`)
 | Class | Meaning |
 |---|---|
 | Loaded | An asset kind reads it: models, textures and mip levels, sprite tables, bitmaps, maps and their `.mdf` files, scripted paths, sounds, cursors, interface configurations, key maps, settings, text tables, fonts, palettes, definitions, tech trees, objective texts, archives and the index. |
-| Out of scope | Video (`animations`), help, AI plans, compiled mission scripts, compiled code (`.exe`, `.dll`), install and uninstall files, launcher shortcuts, logs, network files and drivers, and the copy-protection file `texture.dat`. |
+| Out of scope | Video (`animations`), help, AI plans, compiled mission scripts, compiled code (`.exe`, `.dll`), install and uninstall files, launcher shortcuts, logs, network files and drivers, the copy-protection file `texture.dat`, and the files a GOG install adds (see [GOG install](#gog-install)). |
 | Known but not loaded | Recognized, with a known or suspected purpose, and read by no kind. See [Known but not loaded files](Known-but-not-loaded-files). |
 | Unclassified | No rule places the file. The check prints `UNCLASSIFIED <file>` and fails. |
 
@@ -52,6 +52,25 @@ A new kind of file in a folder the rules do not know is unclassified until a rul
 in `src/Assets/InstallClassifier.cs`. A rule that cannot place a file (an error reading it) leaves it
 unclassified with the reason, and an install folder the check cannot list fails the check with
 `FAIL files: cannot classify the install: <reason>`.
+
+## GOG install
+
+The GOG installer is an Inno Setup file. `innoextract -m -d <folder> <installer>` unpacks it, and the check
+reads the folder as an install. The game files of that folder are byte-identical to the retail install, and
+the check exits 0 on it.
+
+The files GOG adds beside the game are out of scope (group "GOG wrapper"): `goggame-*` metadata, the
+`ipxwrapper-*` and `directplay-*` files, `firewall.cmd`, `firewall_u.cmd`, `dxcfg.ini`, and the folders
+`__redist`, `__support`, `app`, `commonappdata`, and `tmp`. `Armada.exe` names none of them. `manual.pdf` is
+out of scope as help. `Armada.prf` is known but not loaded (display preferences).
+
+A GOG install has no `splash.exe`. The text table kind reads its decoding key from `splash.exe`, so the check
+reports all six `.ldl` text tables as unsupported and does not fail on them. `label.map` differs from the
+retail file in two strings.
+
+`ScrnThms` and `Dcphr` are launcher marker files that hold the text `present`. The launcher script
+`string.ldl` copies them from the CD and checks them to show the Decipher and Screen Themes buttons. They are
+known but not loaded in every install (group "launcher resources").
 
 ## Lookup order
 
@@ -142,3 +161,4 @@ Definitions (89):
 
 No map and no sprite table names a missing asset. The install ships none of the listed `.wav` files. How
 the original game reacts to each missing sound, texture, or model was not tested.
+

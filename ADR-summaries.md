@@ -13,3 +13,7 @@ to its `maxRoll`, travels at its `impulseSpeed`, and stops at the target. The en
 the game's flight controller (inertia and the `shp_`/`sy_`/`sp_` coefficients). The simple model lets ships
 move in the first milestone with a live world. It can be replaced later without changing the scene.
 Rejected: reverse-engineering the flight controller first, and pathfinding first.
+
+## ADR 0004: Combat follows the rules recovered from the game
+
+Combat applies the game's own rules for hits, shields, crew loss, system damage, repair, and destruction. The rules were recovered from `Armada.exe` and are written down in our own words before they are built. The object definitions give the numbers but not the rules that combine them, and combat outcomes are what players compare, so the reverse-engineering cost is paid first. A simple model with stand-ins, as ADR 0003 chose for motion, was rejected.

@@ -28,3 +28,20 @@ A destroyed unit in the map sandbox shows its explosion. The explosion model hol
 A sprite node has a size, a colour, and a sprite with its own flipbook and blend. Its node animation switches it on and off or changes its colour. On a model the node animations loop, and an explosion plays them once from the moment of destruction.
 
 Fire and explosion sounds share one falloff, and from the camera's opening distance a combat sound stays audible. The install holds neither the game's explosion timing nor its sound falloff, so both are stand-ins.
+
+## Run log
+
+Every run of the engine writes timestamped, level-tagged entries to Godot's own log, `godot.log`, and to
+standard output. An entry is one line: the local time, the level (`INFO`, `WARN`, or `ERROR`), the area
+of the engine that wrote it, and the text. The log of the latest run sits in Godot's user-data folder
+under `app_userdata/Open Armada/logs/`; Godot keeps the logs of earlier runs as dated copies.
+
+Each run starts with an entry naming the mode, the install, and the arguments, and a run that quits
+normally ends with the counts of its `WARN` and `ERROR` entries. A crash writes no run end, and Godot's
+backtrace stays in the log. After a run, its `WARN` and `ERROR` entries list every problem the run
+reported. A repeated fault is logged at its first occurrence and counted once before the run ends, and a
+failed texture is logged once per run.
+
+The asset check writes its whole report as log entries. Each line keeps its marker word at the start of
+its text, and the exit codes keep their rules, so a script that searches for a marker or reads the exit
+code keeps working.

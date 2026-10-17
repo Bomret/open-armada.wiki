@@ -9,3 +9,7 @@ Team colors use the lookup rule of the game. Each of the 27 team-color slots tak
 ## Move-order target clamped to the map
 
 In the map sandbox, a right-click outside the map no longer sends ships off the map. The order goes to the nearest point of the map's edge, the same limit the camera uses for its look-at point. A click inside the map is unchanged.
+
+## GOG install support
+
+The asset check accepts a GOG install that `innoextract -m` unpacked. The game files are byte-identical to the retail install, and the check exits 0 on the unpacked tree with no unclassified file. The files GOG adds (metadata, the IPX and DirectDraw wrappers, their setup scripts, and wrapper folders) are out of scope. `ScrnThms` and `Dcphr` are launcher marker files and are known but not loaded. A GOG install has no `splash.exe`, so its six `.ldl` text tables are reported as unsupported. The check does not fail on them. The retail counts do not change.

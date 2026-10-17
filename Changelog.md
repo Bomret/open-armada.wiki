@@ -49,3 +49,7 @@ code keeps working.
 ## Selection display
 
 The map sandbox shows the game's own shield bar above each selected unit and a crew dot at its lower right corner. The unit under the cursor shows its shield bar too. The bar shades from green to red as the shields fall, and the dot turns yellow and then red as the crew falls. The rules come from the game's program and are described in `docs/selection-display.md`.
+
+## Built-in map reference
+
+A new page, [Built-in maps](Built-in-maps), describes all 49 maps in the `bzn` folder of a Star Trek: Armada 1.2 install: their group, teams, and starting units. It names the maps where two teams start with warships, which suit a combat test in the sandbox. The glossary also defines the term warship.

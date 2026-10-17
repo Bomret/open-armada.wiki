@@ -53,3 +53,11 @@ The map sandbox shows the game's own shield bar above each selected unit and a c
 ## Built-in map reference
 
 A new page, [Built-in maps](Built-in+maps.-), describes all 49 maps in the `bzn` folder of a Star Trek: Armada 1.2 install: their group, teams, and starting units. It names the maps where two teams start with warships, which suit a combat test in the sandbox. The glossary also defines the term warship.
+
+## Combat targeting
+
+Weapons now fire by hardpoint range. A weapon fires one shot per reload, from the nearest hardpoint that is within the weapon's own range of the target's center. A weapon with no hardpoint in range stays silent and ready. A shot starts its flight at that hardpoint.
+
+A unit with an attack order keeps moving toward its target until a weapon hardpoint is in range, so a target with a large radius is no longer out of reach. A unit on red alert picks its target again every tick and no longer receives an automatic attack order. Ship systems hold a live hit percent, and a system destroyed on a derelict unit adds its percent to the critical share. The rules are in `docs/combat-rules.md`.
+
+Known gap: a unit that is not closing can keep a target that no hardpoint can reach. It is tracked in issue 101.

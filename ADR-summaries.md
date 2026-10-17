@@ -17,3 +17,12 @@ Rejected: reverse-engineering the flight controller first, and pathfinding first
 ## ADR 0004: Combat follows the rules recovered from the game
 
 Combat applies the game's own rules for hits, shields, crew loss, system damage, repair, and destruction. The rules were recovered from `Armada.exe` and are written down in our own words before they are built. The object definitions give the numbers but not the rules that combine them, and combat outcomes are what players compare, so the reverse-engineering cost is paid first. A simple model with stand-ins, as ADR 0003 chose for motion, was rejected.
+
+## ADR 0005: Runs log into Godot's own log
+
+Every line the engine writes about a run goes through one `Log` with no Godot dependency. Each entry
+carries its local time, a level (`INFO`, `WARN`, or `ERROR`), and the area of the engine that wrote it.
+The engine's Godot side writes every entry through `GD.Print`, so the entries land in Godot's own rotated
+`godot.log` beside the engine's own errors and crash backtraces. An own log file, a logging library, and a
+custom Godot logger were rejected: each one adds a second place to look or code to maintain for a handful
+of call sites.

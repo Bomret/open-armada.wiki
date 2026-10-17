@@ -72,6 +72,8 @@ unknown; it is likely an authoring leftover. The folder `Textures/Compressed` is
 |---|---|
 | `events.odf` | A table of named events (`Marker`, `Text`, `Sound`, `Table` entries), for example the computer voice topics. The game opens it by name. The engine's definitions kind does not read it, since it has a different syntax from object definitions. |
 | `bmp/*.bmp` (13), `wav/*.wav` (5) | Launcher and installer pictures and sounds (`Install1.bmp`, `STEF_*`, `Links.bmp`, `FCIntro.wav`). No plaintext reference in a shipped binary; the consumer is probably `splash.exe`, which reads encrypted data. Not established. |
+| `ScrnThms`, `Dcphr` | Launcher marker files that hold the text `present`. The launcher script `string.ldl` copies them from the CD and checks them to show the Decipher and Screen Themes buttons. |
+| `Armada.prf` | Display driver settings that `Armada.exe` names. A GOG install has it; the retail install does not. |
 | `Credits.txt`, `Credits2.txt` | Text of the credits roll, with `@cls` and `@scale` markup. |
 | `net.ini` | `[Net] MaxPing ...` network settings. No binary references it; the consumer is unknown. |
 | `addon/<subfolder>/...` | The game reads `addon` without recursion, so no file in a subfolder is reached. The reference install has none. |
@@ -98,3 +100,4 @@ reference install has none.
 `cursors/cursor_i.cur`, `BZONE.FNT`, `BZONEJ.FNT`, `mshelldemo.set` and the empty `Patches` folder have no
 reference in the executable. Open Armada loads the four files with its cursor, font and settings kinds, so
 they are not in this class (the fonts report as unsupported formats). Their use by the game is unknown.
+

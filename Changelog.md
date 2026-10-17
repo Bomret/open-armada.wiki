@@ -45,3 +45,7 @@ failed texture is logged once per run.
 The asset check writes its whole report as log entries. Each line keeps its marker word at the start of
 its text, and the exit codes keep their rules, so a script that searches for a marker or reads the exit
 code keeps working.
+
+## Selection display
+
+The map sandbox shows the game's own shield bar above each selected unit and a crew dot at its lower right corner. The unit under the cursor shows its shield bar too. The bar shades from green to red as the shields fall, and the dot turns yellow and then red as the crew falls. The rules come from the game's program and are described in `docs/selection-display.md`.

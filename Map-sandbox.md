@@ -1,9 +1,8 @@
-
 # Map sandbox
 
 The map sandbox opens one map of your Armada install as a live 3D scene. You can look around the map,
-select units, and order ships to move. A map object that cannot be read is reported and skipped, and the map still opens. There is no combat,
-building, AI, or sound yet.
+select units, and order ships to move. A map object that cannot be read is reported and skipped, and the map still opens. The sandbox can
+also open a layout instead of a map. There is no building or AI yet.
 
 ## Start it
 
@@ -13,6 +12,28 @@ godot-mono --path . -- --game "<your Armada install>" --map <map name>
 
 The map name is the name of a map in the install's `bzn` folder, such as `2duel`. The `ARMADA_DIR`
 environment variable can replace `--game`.
+
+## Open a layout
+
+A layout is a JSONC file that you write yourself. It places objects the way a map does, so you can set up
+an exact situation, such as two ships at a set range, and keep it in the repository. The game cannot load
+a layout, and a layout has no start positions or overview image.
+
+```sh
+godot-mono --path . -- --game "<your Armada install>" --layout layouts/two-ships.jsonc
+```
+
+A relative path resolves against the directory your shell is in when you start the command, not the
+project folder that `--path` names. `--layout` and `--map` cannot be given together. The sandbox behaves on a layout exactly as it does on a map.
+
+A layout gives the playable area (`bounds`) and a list of `objects`, each with a `class`, a `team` from 0
+to 8, and a `position`. It can also give each object a `label` and its facing (`right`, `up`, `front`), and
+the layout a `background` model, `teamColors` per team, and an `ambient` light color. Comments and trailing
+commas are allowed. A key that the layout does not list, or that an object gives twice, is a problem. An object outside
+the bounds opens as it does on a map. The README section "Open a layout" lists every key and its default.
+
+A layout that cannot be read gives one problem that names the full path of the file and the line or the
+faulty value, such as `objects[2].team`, and no scene opens.
 
 ## What you see
 
@@ -47,3 +68,4 @@ These parts are stand-ins until the game's own behavior is known:
   gravity between the rocks.
 - Ships move by a simple model. They pass through planets and each other.
 - A move order aimed outside the map goes to the nearest point of the map's edge.
+

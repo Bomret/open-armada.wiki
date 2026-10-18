@@ -61,3 +61,7 @@ Weapons now fire by hardpoint range. A weapon fires one shot per reload, from th
 A unit with an attack order keeps moving toward its target until a weapon hardpoint is in range, so a target with a large radius is no longer out of reach. A unit on red alert picks its target again every tick and no longer receives an automatic attack order. Ship systems hold a live hit percent, and a system destroyed on a derelict unit adds its percent to the critical share. The rules are in `docs/combat-rules.md`.
 
 Known gap: a unit that is not closing can keep a target that no hardpoint can reach. It is tracked in issue 101.
+
+## Play runs
+
+The map sandbox runs a play script under Godot's Movie Maker with `--play`. The script selects, orders, presses keys, moves the camera, takes named screenshots, writes state dumps, and checks unit state. A WAV level tool reports the peak and RMS level of the recorded audio. `play/destroy.play` is a checked-in example.

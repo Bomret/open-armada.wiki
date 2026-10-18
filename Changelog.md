@@ -69,3 +69,13 @@ The map sandbox runs a play script under Godot's Movie Maker with `--play`. The 
 ## Sandbox layouts
 
 The map sandbox opens a layout with `--layout <file>`: a JSONC file that places objects with their class, team, position, and optional facing and label, plus an optional background, team colors, and ambient light. A relative layout path resolves against the directory the command is started in. A layout that cannot be read, or that gives a key twice in one object, is one problem naming the full path of the file and the line or JSON path. `layouts/two-ships.jsonc` is a checked-in example of two hostile destroyers.
+
+## fix/red-alert-idle
+
+An idle unit at red alert follows the game's idle path. It closes on its pick only while it is within 300
+units of its tether point, and otherwise returns to that point. A move order, a stop, the end of an attack
+order, and a hit in the last second on the unit or a teammate nearby set the tether point. No team in the
+map sandbox is an AI team, so no unit walks toward a unit that hit it. The combat rules state that a unit
+which does not close on its pick can hold a large target that none of its weapons reach, as the game does.
+The tether edge has no margin. A hit that destroys a teammate counts for no one. The rules mark both as
+stand-ins.

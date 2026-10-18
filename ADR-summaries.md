@@ -30,3 +30,13 @@ of call sites.
 ## ADR 0006: Play runs drive the sandbox through its own input under Movie Maker
 
 Play runs replay a play script on fixed simulated time under Godot's Movie Maker, which records frames and audio. Selection, orders, keys, and camera moves enter as input events at the unit's screen position, so a play run uses the same input path as a player. An own command bridge, desktop computer use, and a runtime MCP server alone were rejected: they cost more code, cannot hear audio, or do not repeat.
+
+## ADR 0007: Layouts are read into the map model, not written as maps
+
+The map sandbox can open a layout: a JSONC file, written outside the install, that places objects the way
+a map does. The engine reads a layout into the same parsed map that the `.bzn` reader returns, and the
+sandbox plans it unchanged, so maps and layouts share one plan path. The engine writes no `.bzn` file, and
+a layout in the repository holds no byte of an install. Rejected: a `.bzn` writer (binary files do not
+diff, and the game would likely not load the output), an overlay on a shipped map (not reproducible from
+the repository alone), a placement editor (a large interface that still needs a file format), and a line
+format of its own (it needs its own parser).

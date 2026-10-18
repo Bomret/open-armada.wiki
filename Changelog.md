@@ -65,3 +65,7 @@ Known gap: a unit that is not closing can keep a target that no hardpoint can re
 ## Play runs
 
 The map sandbox runs a play script under Godot's Movie Maker with `--play`. The script selects, orders, presses keys, moves the camera, takes named screenshots, writes state dumps, and checks unit state. A WAV level tool reports the peak and RMS level of the recorded audio. `play/destroy.play` is a checked-in example.
+
+## Sandbox layouts
+
+The map sandbox opens a layout with `--layout <file>`: a JSONC file that places objects with their class, team, position, and optional facing and label, plus an optional background, team colors, and ambient light. A relative layout path resolves against the directory the command is started in. A layout that cannot be read, or that gives a key twice in one object, is one problem naming the full path of the file and the line or JSON path. `layouts/two-ships.jsonc` is a checked-in example of two hostile destroyers.

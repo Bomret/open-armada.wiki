@@ -1,10 +1,9 @@
-# Built-in maps
-
 This page describes every map in the `bzn` folder of a Star Trek: Armada 1.2 install: 28 multiplayer
 maps and 21 campaign and other maps. Use it to pick a map for a sandbox test, for example a map where two
 teams start with warships for a combat test. The facts come from the map files and object definitions of
 an unmodified 1.2 install, read with the engine's own readers. An install with override files can give
-other classes.
+other classes. The `--maps` run (`README.md`, "Summarize the maps of an install") prints the same facts for
+any install, so a run against the stock install can be compared with this page.
 
 ## How to read an entry
 
@@ -16,7 +15,7 @@ other classes.
   `×N` gives the number of objects of one class. Team 0 holds the neutral objects, such as nebulae,
   moons, and asteroid fields.
 - **Teams with a warship** names the teams 1 to 8 that hold at least one
-  [warship](https://codeberg.org/bomret/open-armada/src/branch/main/CONTEXT.md) (a ship whose definition's include chain reaches a combat hull).
+  warship (a ship whose definition's include chain reaches a combat hull).
 - **Combat at start** is yes when two or more teams from 1 to 8 each hold a warship. Team 0 never counts.
 - **Neutral and monster units** lists the warships of team 0 and every object of team 8 on a map with
   fewer than 8 start positions. On a map with 8 start positions, team 8 is a player team.

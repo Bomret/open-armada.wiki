@@ -79,3 +79,9 @@ map sandbox is an AI team, so no unit walks toward a unit that hit it. The comba
 which does not close on its pick can hold a large target that none of its weapons reach, as the game does.
 The tether edge has no margin. A hit that destroys a teammate counts for no one. The rules mark both as
 stand-ins.
+
+## Map summary
+
+The engine summarizes what a map holds. The summary gives the map's group, its start positions, the teams that hold a warship, and whether combat is possible at start. It also lists the neutral and monster units and the objects of each team with their classes. A class whose definition cannot be read is listed as unresolved and is never counted as a non-warship.
+
+The asset browser's map preview shows the summary in its legend. The headless run `godot-mono --headless --path . -- --maps --game <install>` writes the summary of every map of an install to the log, one entry per map. A map in a format the reader does not read gives a warning, and a map that fails to load gives an error; the run goes on. Use it to pick a map for a sandbox test on any install. On the stock 1.2 install, its output agrees with the "Built-in maps" page.

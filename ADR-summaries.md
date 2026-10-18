@@ -26,3 +26,7 @@ The engine's Godot side writes every entry through `GD.Print`, so the entries la
 `godot.log` beside the engine's own errors and crash backtraces. An own log file, a logging library, and a
 custom Godot logger were rejected: each one adds a second place to look or code to maintain for a handful
 of call sites.
+
+## ADR 0006: Play runs drive the sandbox through its own input under Movie Maker
+
+Play runs replay a play script on fixed simulated time under Godot's Movie Maker, which records frames and audio. Selection, orders, keys, and camera moves enter as input events at the unit's screen position, so a play run uses the same input path as a player. An own command bridge, desktop computer use, and a runtime MCP server alone were rejected: they cost more code, cannot hear audio, or do not repeat.

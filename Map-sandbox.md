@@ -32,6 +32,8 @@ the layout a `background` model, `teamColors` per team, and an `ambient` light c
 commas are allowed. A key that the layout does not list, or that an object gives twice, is a problem. An object outside
 the bounds opens as it does on a map. The README section "Open a layout" lists every key and its default.
 
+A layout object can also give a starting state, so a unit starts damaged: `crew` and `shields` as fractions from 0 to 1 of its class's maximum, and `destroyedSystems`, a list of ship systems (`Engines`, `LifeSupport`, `Weapons`, `ShieldGenerator`, `Sensors`) that start destroyed. A unit with less than one crew member starts derelict, with crew 0 and its shields down. From there the fight follows the combat rules: destroyed systems repair themselves, and shields regain while the shield generator works. Units of a shipped map always start at full strength.
+
 A layout that cannot be read gives one problem that names the full path of the file and the line or the
 faulty value, such as `objects[2].team`, and no scene opens.
 
@@ -68,4 +70,3 @@ These parts are stand-ins until the game's own behavior is known:
   gravity between the rocks.
 - Ships move by a simple model. They pass through planets and each other.
 - A move order aimed outside the map goes to the nearest point of the map's edge.
-

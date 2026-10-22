@@ -42,6 +42,9 @@ faulty value, such as `objects[2].team`, and no scene opens.
 - Every object of the map, with its model, team color, and orientation, at the position the map stores.
 - The map's background.
 - Asteroid fields, whose rocks the engine generates.
+- The effects of a fight. A hit on a unit with its shields up flashes a shield effect around the unit, colored from red to green by the shields left. A beam on a unit without shields shows a hull hit sprite. A unit whose shield generator is destroyed shows a shield-down overlay until the generator works again.
+- A unit that a critical hit dooms stays on the map for 3 seconds (5 for a fast unit or a hero class), shows small explosions on itself, and then shows its fireball and leaves the map.
+- The wear of a ship. A crew that falls shows crew damage nodes on the ship model, and a destroyed ship system shows the damage nodes of that system. A damage node can spray venting plasma or steam from the ship.
 
 ## Controls
 
@@ -68,5 +71,8 @@ These parts are stand-ins until the game's own behavior is known:
 - The default team color of a team whose map record sets none.
 - The rock motion in asteroid fields: each rock spins and circles the field's center. The game simulates
   gravity between the rocks.
-- Ships move by a simple model. They pass through planets and each other.
+- Ships move by a simple model. They pass through planets and each other. A ship that has no thrust (a dying unit, a derelict, or a ship with destroyed engines) coasts on its last velocity and turn rate, and slows down at a fixed rate.
+- Parts of the shield effect and the dying phase: the shape of the shield around a unit, the point where a shield effect sits, the point and size of a small explosion, and the rate of a damage spray. The page Combat rules marks each as a stand-in.
+- The shield-down overlay draws the overlay model's own texture under a white color. Whether the game draws it plain white is not known.
 - A move order aimed outside the map goes to the nearest point of the map's edge.
+

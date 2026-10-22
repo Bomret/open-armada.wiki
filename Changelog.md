@@ -85,3 +85,20 @@ stand-ins.
 The engine summarizes what a map holds. The summary gives the map's group, its start positions, the teams that hold a warship, and whether combat is possible at start. It also lists the neutral and monster units and the objects of each team with their classes. A class whose definition cannot be read is listed as unresolved and is never counted as a non-warship.
 
 The asset browser's map preview shows the summary in its legend. The headless run `godot-mono --headless --path . -- --maps --game <install>` writes the summary of every map of an install to the log, one entry per map. A map in a format the reader does not read gives a warning, and a map that fails to load gives an error; the run goes on. Use it to pick a map for a sandbox test on any install. On the stock 1.2 install, its output agrees with the "Built-in maps" page.
+
+## Asset browser log wiring
+
+Unit tests cover every log entry of the asset browser, and each entry keeps its text, level, and area. Each
+category and each asset shown is one `INFO` entry, and the asset's entry comes before any entry its
+preview causes. At start, with or without `--model`, only the category and the asset actually shown are
+logged, and the category shown is listed once. A preview that fails is one `ERROR` entry with the asset and the reason, and the pane says why; the next
+selection previews normally. A preview whose view the browser cannot show counts as a failed preview. A category with no preview is one `WARN` entry each time it is shown.
+
+Each note of a shown asset is one `WARN` entry `<asset>: <note>`, written each time the asset is shown.
+The notes in the log and the notes on screen are the same list for every preview. A texture failure that
+the model preview shows is logged once per run by the texture log, and not again as a note.
+
+An interface configuration reports a sprite table that fails to load. The table is one `ERROR` entry per
+run that names the table and the reason. A later, different configuration that needs the same table adds
+an `INFO` entry that points back to the first one. The preview lists the failed tables on screen and still
+lays out every element.

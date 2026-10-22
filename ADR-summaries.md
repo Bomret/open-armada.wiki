@@ -35,8 +35,12 @@ Play runs replay a play script on fixed simulated time under Godot's Movie Maker
 
 The map sandbox can open a layout: a JSONC file, written outside the install, that places objects the way
 a map does. The engine reads a layout into the same parsed map that the `.bzn` reader returns, and the
-sandbox plans it unchanged, so maps and layouts share one plan path. The engine writes no `.bzn` file, and
-a layout in the repository holds no byte of an install. Rejected: a `.bzn` writer (binary files do not
+sandbox plans it unchanged, so maps and layouts share one plan path. A layout can also give an object a
+starting state that a map does not carry: its crew and shields as fractions of its class's maximum, and its
+destroyed ship systems. A map's units start at full strength. The engine writes no `.bzn` file, and a
+layout in the repository holds no byte of an install. Rejected: a `.bzn` writer (binary files do not
 diff, and the game would likely not load the output), an overlay on a shipped map (not reproducible from
-the repository alone), a placement editor (a large interface that still needs a file format), and a line
-format of its own (it needs its own parser).
+the repository alone), a placement editor (a large interface that still needs a file format), a line
+format of its own (it needs its own parser), starting state as play-script steps (play runs change state
+only through player input), and starting state as a side table beside the map (the plan would branch on
+the objects' source).

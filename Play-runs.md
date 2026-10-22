@@ -1,13 +1,19 @@
 # Play runs
 
-A play run opens the map sandbox on a shipped map and replays a play script on fixed simulated time under Godot's Movie Maker. Movie Maker writes one PNG per frame and one WAV of the mixed audio. The play run quits after the script's last step.
+A play run opens the map sandbox on a shipped map or on a layout and replays a play script on fixed simulated time under Godot's Movie Maker. Movie Maker writes one PNG per frame and one WAV of the mixed audio. The play run quits after the script's last step.
 
 ```
 rm -rf play-out/<name> && mkdir -p play-out/<name>
-godot-mono --path . --write-movie play-out/<name>/frame.png --fixed-fps 30 -- --game <install> --map <map> --play play/<name>.play
+godot-mono --path . --write-movie play-out/<name>/frame.png --fixed-fps 30 -- --game <install> --layout layouts/<layout>.jsonc --play play/<name>.play
 ```
 
 Movie Maker opens its frame and WAV files before the script runs, so the output folder must exist first; a play run refuses to start without it.
+
+`--map <map>` in place of `--layout` plays on a shipped map. A play run on a shipped map is slow under Movie Maker, and a long fight there can take hours. A small layout with only the units the run needs, placed close together, keeps a run short. A layout object can also start damaged, with less crew, lower shields, or destroyed ship systems, so a run can begin mid-fight. The page Map sandbox describes layouts.
+
+## Small layouts for verification
+
+Agents verify what a player sees or hears in the sandbox with a play run. They use the smallest layout that shows the thing: only the units it needs, a short script, and the lowest fixed frame rate that still shows it, such as 30 for a short visual event and 10 for unit state or a long fight. They reuse a checked-in layout from `layouts/` where one fits, and commit a new one with the play script that uses it. The checked-in `play/destroy.play` runs on `layouts/destroy.jsonc`: a Klingon warship destroys a sensor station, and the screenshots show the explosion.
 
 ## Play scripts
 
@@ -17,7 +23,9 @@ A step names a unit by its map label, or by its class when the label is empty. W
 
 ## Results
 
-Named screenshots and state dumps go to `play-out/<script name>/`. A state dump has one line per unit: team, position, shields, crew, systems, status, alert, order, and target. Two play runs of one map and one script write identical state dumps.
+Named screenshots and state dumps go to `play-out/<script name>/`. A state dump has one line per unit: team, position, shields, crew, systems, status, alert, order, and target. Two play runs of one map or layout and one script at one frame rate write identical state dumps. Runs at different frame rates can differ.
+
+A play run that cannot start logs each problem as one error entry that reads `play run cannot start: <problem>`, quits with a non-zero exit code, and opens no window. The problems are a flag without a value, `--map` together with `--layout`, a missing movie output folder, and a launch rule that the run breaks, such as running without Movie Maker.
 
 An expectation that does not hold, or a script line that cannot run, is logged with the script and the line, and the run quits with a non-zero exit code.
 

@@ -44,3 +44,16 @@ the repository alone), a placement editor (a large interface that still needs a 
 format of its own (it needs its own parser), starting state as play-script steps (play runs change state
 only through player input), and starting state as a side table beside the map (the plan would branch on
 the objects' source).
+
+## ADR 0008: Ships without thrust coast inside the kinematic model
+
+A ship that has no thrust coasts instead of stopping. This covers a dying unit, a derelict, and a ship whose
+engines are destroyed. The game sends all three through one no-thrust branch of its physics step. That branch
+keeps the ship's velocity and turn rate and slows the ship at 2.0 units per second squared until its speed
+falls below 0.1. The sandbox keeps the kinematic model of ADR 0003 and starts the coast from the ship's
+current speed and turn rate. The model reproduces only this branch of the game's flight controller. ADR 0008
+amends ADR 0003.
+
+The decision rejects two options. The game's whole flight controller brings the inertia that coasting
+needs, but ADR 0003 already rejected it as reverse-engineering work of unknown size. A dead stop for every
+ship without thrust is not the game's behavior, and a dying ship could not drift along its heading before it explodes.

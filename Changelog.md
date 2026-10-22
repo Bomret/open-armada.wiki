@@ -109,3 +109,14 @@ lays out every element.
 - A layout object can start damaged: `crew` and `shields` as fractions of its class's maximum, and `destroyedSystems`.
 - The checked-in destroy play script runs on its own layout, `layouts/destroy.jsonc`, with no camera steps.
 - The verification guidance tells agents to verify sandbox lines on the smallest layout that shows them.
+
+## Combat damage fidelity
+
+In the map sandbox, a fight shows the damage it does. A hit on a unit with its shields up flashes a shield
+effect around the unit, and a unit with a destroyed shield generator shows a shield-down overlay. A critical hit
+makes a unit a dying unit: it coasts, shows small explosions on itself for a few seconds, and then explodes
+and leaves the map. A ship without thrust coasts on its last velocity and turn rate. A ship model shows
+damage nodes as the crew falls and as ship systems are destroyed, and a damage node can spray venting plasma
+or steam. A play script checks `dying`, and the state dump has the fields `coasting`, `dying`, `shieldDown`,
+and `damage`. A layout can start a unit damaged, and new layouts and play scripts show each effect. The
+rules are in [Combat rules](Combat-rules), and the play run steps are in [Play runs](Play-runs).

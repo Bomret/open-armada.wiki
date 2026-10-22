@@ -102,3 +102,10 @@ An interface configuration reports a sprite table that fails to load. The table 
 run that names the table and the reason. A later, different configuration that needs the same table adds
 an `INFO` entry that points back to the first one. The preview lists the failed tables on screen and still
 lays out every element.
+
+## Play runs on small, focused layouts
+
+- A play run opens a layout with `--layout <file>` in place of `--map <map>`.
+- A layout object can start damaged: `crew` and `shields` as fractions of its class's maximum, and `destroyedSystems`.
+- The checked-in destroy play script runs on its own layout, `layouts/destroy.jsonc`, with no camera steps.
+- The verification guidance tells agents to verify sandbox lines on the smallest layout that shows them.

@@ -7,7 +7,7 @@ Open Armada rebuilds Star Trek: Armada (2000) as an engine on Godot 4. It ships 
 | v0.1 | Model viewer: ships and stations load from the original model files with their textures. |
 | v0.2 | Asset layer: every runtime data file the later milestones need loads from the install and previews in the asset browser. |
 | v0.3 | Map sandbox: maps load, ships can be selected and moved. |
-| v0.4 | Combat: weapons, shields, crew, and damage. |
+| v0.4 | Combat: weapons, special weapons, shields, crew, and damage; warp travel; and the forces that move ships, such as black holes, tractor beams, and collisions. |
 | v0.5 | Economy and building: mining, crew, construction, the tech tree, fog of war. |
 | v0.6 | Skirmish AI: the first playable game. |
 | v0.7 | Interface and front end: menus, the in-game interface, saving and loading. |

@@ -57,3 +57,7 @@ amends ADR 0003.
 The decision rejects two options. The game's whole flight controller brings the inertia that coasting
 needs, but ADR 0003 already rejected it as reverse-engineering work of unknown size. A dead stop for every
 ship without thrust is not the game's behavior, and a dying ship could not drift along its heading before it explodes.
+
+## ADR 0009: Forced motion runs on the kinematic model until the flight model replaces it
+
+Black holes, push-outs, and collision separation move ships by the game's rules inside the kinematic model of ADR 0003. A pushed ship keeps its new height, as in the game, which holds no flying height. The collision turn applies only its heading part, and a coasting ship keeps its bank, until the game's flight model replaces the kinematic model in a later feature.

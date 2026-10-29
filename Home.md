@@ -14,6 +14,5 @@ Open Armada is an open-source engine for Star Trek: Armada (2000), built on Godo
 
 - [Developers](Developers): the pages for people who work on the engine itself.
 - [Roadmap](Roadmap): the milestones and what each delivers.
-- [ADR summaries](ADR-summaries): the architecture decisions, one section each.
 - [Selection display](Selection-display): how the game draws the status of units in the world.
 - [Changelog](Changelog): what each feature added, one section each.

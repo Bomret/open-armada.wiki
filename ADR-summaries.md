@@ -61,3 +61,7 @@ ship without thrust is not the game's behavior, and a dying ship could not drift
 ## ADR 0009: Forced motion runs on the kinematic model until the flight model replaces it
 
 Black holes, push-outs, and collision separation move ships by the game's rules inside the kinematic model of ADR 0003. A pushed ship keeps its new height, as in the game, which holds no flying height. The collision turn applies only its heading part, and a coasting ship keeps its bank, until the game's flight model replaces the kinematic model in a later feature.
+
+## ADR 0010: Debris draws from the combat world's random source
+
+When a unit ends, the combat world makes the random draws of its debris pieces from its own seeded random source, in the game's order, as the game draws them from its one shared random state. A unit's model therefore changes the draws later combat rolls see, as in the game.

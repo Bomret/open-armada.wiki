@@ -56,12 +56,24 @@ faulty value, such as `objects[2].team`, and no scene opens.
 - Select a unit with a left click, or several with a box drag. A selected unit shows a highlight and its
   name.
 - Right-click a point to send the selected ships there. A point outside the map sends them to the nearest
-  point of the map's edge. Stations do not move.
+  point of the map's edge. Stations do not move. Right-click a hostile unit to order the selected units that have
+  weapons to attack it.
+
+## How ships move
+
+Ships fly by the game's flight model, so they accelerate, bank into a turn, and have a turning circle. A ship
+turns only by banking, and it climbs or sinks toward the middle of the combat band, the height the click lands on.
+A move order follows a path that the game's planner finds around asteroid fields, nebulae, black holes, and
+starbases. A ship in a nebula flies slower, by the nebula's kind. With `OBSTACLE_AVOIDANCE` on, a ship steers
+around ships, stations, and planets in its way. An attacking ship flies toward its target by path and then drives
+at it until it is within weapon range, where it stops and faces it. A ship that has no thrust coasts: its speed
+slows at a fixed rate while its rotation continues. A ship of the Borg flies by its own rules and never banks.
 
 ## Values read from the install
 
-The camera reads its heights, limits, and rates from the install's `RTS_CFG.h`. Ships move with the speed,
-turn rate, and bank angle of their physics definitions.
+The camera reads its heights, limits, and rates from the install's `RTS_CFG.h`, and the path planner and the
+obstacle avoidance read their keys from it too. Ships move with the coefficients of their physics definitions and
+of `fastphys.odf`.
 
 ## Approximations
 
@@ -71,7 +83,7 @@ These parts are stand-ins until the game's own behavior is known:
 - The default team color of a team whose map record sets none.
 - The rock motion in asteroid fields: each rock spins and circles the field's center. The game simulates
   gravity between the rocks.
-- Ships move by a simple model. They pass through planets and each other. A ship that has no thrust (a dying unit, a derelict, or a ship with destroyed engines) coasts on its last velocity and turn rate, and slows down at a fixed rate.
+- Ship flight follows the game's flight model, with stand-ins where the game's value is not known. Warp is not modelled. The stock install turns obstacle avoidance off, so the stock sandbox has none. Ships separate where they overlap, as the game does, and a ship that overlaps a planet or an asteroid field is moved out of it.
 - Parts of the shield effect and the dying phase: the shape of the shield around a unit, the point where a shield effect sits, the point and size of a small explosion, and the rate of a damage spray. The page Combat rules marks each as a stand-in.
 - The shield-down overlay draws the overlay model's own texture under a white color. Whether the game draws it plain white is not known.
 - A move order aimed outside the map goes to the nearest point of the map's edge.

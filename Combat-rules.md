@@ -35,16 +35,18 @@ definition that sets `defaultGreenAlert = 1` starts at green (0x425bcf, 0x4266bd
   it while it stays valid and within the search radius, and takes the nearest valid hostile otherwise. A
   derelict is no valid target (0x42faa0), so a pick that turns derelict is dropped on the next tick. A unit
   that can attack (`canAttack`) stays near its **tether point**. While its center is within 300 units of that
-  point (in 3D, the square of the distance at most 90000, 0x42a3a9, the constant at 0x5ca7ac), it closes on its
-  pick (the game's attack maneuver, 0x42c400, is not traced, so how it closes is a **stand-in**). Farther away,
+  point (in 3D, the square of the distance at most 90000, 0x42a3a9, the constant at 0x5ca7ac), it fights the
+  dogfight at its pick (0x42a170 calls the attack maneuver 0x42c400, see Attack order): it drives straight at the
+  pick until the pick lies within the range, then stops and faces it. The game tests no stance on this path, so
+  that red alone closes is a **stand-in**. Farther away,
   or with no pick, it moves back to the point and stops there (0x42a3e4, 0x42a3f4), keeping its pick, so its
   weapons fire at it whenever one reaches. The edge has no margin: a unit closing on a pick near 300 units turns
-  back to the point as soon as it crosses the edge and closes again once back inside (**stand-in**; whether the
-  attack maneuver smooths this is not traced). A move order sets the tether point to the destination (0x42704e), so
+  back to the point as soon as it crosses the edge and closes again once back inside (**stand-in**). A move order sets the tether point to the destination (0x42704e), so
   a ship stays where it was sent; an order without a position, such as a stop, sets it to where the unit stands
   (0x46eac0). The point starts at the unit's placed position (**stand-in**; the game's point at creation was
   not found). When a player's attack order ends with its target destroyed, the point becomes where the unit
-  stands then (**stand-in**). A move gives no height, so the point keeps the unit's own (**stand-in**). The
+  stands then (**stand-in**). A move gives no height: the order's goal lies at the middle of the combat band, and the
+  point takes that height (**stand-in**), so a move that ends short of its goal returns the ship to the band's middle. The
   engine stops the closing and the return when the stance leaves red (**stand-in**). A player's attack order
   keeps a derelict target.
 
@@ -75,7 +77,8 @@ The install binds the stances to keys in `Input.map` (`green`, `yellow`, `red`).
 
 A unit with no weapons picks no target. Otherwise, at red or yellow (0x42ff80):
 
-1. The search radius is the longest range of the unit's weapons, less 25.
+1. The search radius is the longest range of the unit's non-special weapons, less 25. A special weapon that reaches
+   farther does not widen it.
 2. Distances are measured surface to surface: the distance between the centers less the radii of both
    units.
 3. The current target is kept while it stays valid and within the radius.
@@ -96,19 +99,39 @@ radius. The game behaves the same way (**inferred** from the program's code; not
 
 ## Attack order
 
-An attack order (0x4294e0) names one target unit.
+An attack order names one target unit. The player's attack is the game's state 5 (0x428e90). The AI's attack is
+state 7 (0x4294e0), which adds a retreat check and is not built, because no team of the sandbox is an AI team.
 
-- The closing range is the longest range of the unit's weapons (0x429616). While the surface distance is
-  more than the closing range less 50, the unit moves toward the target.
-- Within that distance, the unit holds position and turns toward the target once at least one of its
-  weapons has a hardpoint within the weapon's range of the target's center (see Firing). Until then it keeps
-  moving toward the target, so a target with a large radius is not out of reach (**stand-in**; the game
-  runs an attack maneuver that was not traced).
+Each tick of state 5:
+
+1. The weapons' target is the ordered unit when it is hostile and its surface distance is under the unit's range,
+   the longest `range` of its non-special weapons. Otherwise it is the nearest valid pick (target selection above).
+2. The gap is the distance between the ship's center and the target's center, less the ship's radius and half the
+   target's radius, or less none of the target's radius when a non-special weapon has `targetLocation = 1`.
+3. While the gap exceeds the range less 50, the ship moves by path toward the target (the planner a move order uses). The game replans for a target farther than 400 and builds the path again once the target has moved
+   more than 300 from the path's goal; nearer, the move runs straight at the target. A target that no path leads to
+   gives the ship the stop order, so the attack ends and the ship holds with no order. The engine models no warp
+   (**stand-in**).
+4. Within that gap a ship without a target-location weapon fights the dogfight at the weapons' target. A ship with a
+   target-location weapon turns in place toward the ordered unit.
+
+**The dogfight** (the attack maneuver 0x42c400, which calls 0x42c9d0). In stock play every attack maneuver takes it.
+With `d` the vector from the ship's origin to the target's origin and R the range:
+
+- The aim is `d` times (|d| minus R) while |d| exceeds R, and 0 within. Its vertical part is zeroed while the ship
+  is above `SHIP_COMBAT_CEILING` and the aim rises, or below `SHIP_COMBAT_FLOOR` and the aim sinks.
+- Beyond R the ship flies at full impulse toward the target and pitches to its elevation. Within R the throttle is
+  0.001 and the pitch target is level.
+- A yaw servo toward the target's bearing follows the steering and wins, so within R the ship stops and faces the
+  target. No lead point, circling, break-off, or pass exists.
+- A Borg ship has a velocity command only and does not turn to face the target (**inferred**).
+
 - The weapons fire at the ordered target only while it is within the longest weapon range. Until then
   they fire at the nearest valid target in range, as target selection picks it (0x42fd6f).
-- The order ends, and the unit becomes idle, when the target is destroyed (0x429903). A dying target counts
-  as destroyed. A derelict target keeps the order, so an attack order can finish off a derelict. A player's
-  attack order on a dying unit is refused.
+- The game ends the order when the ordered unit is lost only for a ship with a target-location weapon. A ship without
+  one continues the fight at its own pick and ends the order when none is left. **Stand-in**: the engine ends the
+  order at once, and the unit becomes idle, when the target is destroyed or dying, for every ship. A derelict target
+  keeps the order, so an attack order can finish off a derelict. A player's attack order on a dying unit is refused.
 - A unit without weapons does not accept the order.
 
 ## Firing
@@ -323,8 +346,8 @@ A critical hit makes the unit a **dying unit** instead of removing it (0x468990 
 state). The unit stays in the world until its timer runs out.
 
 - **Timer** (0x466090): 3.0 s when the unit's speed is at most 1.0, 5.0 s when its speed is above 1.0 or its
-  class sets `isHero`. The speed is the unit's position change over the latest step (**stand-in**; the
-  engine has no velocity of its own). The timer counts from the tick after the critical hit.
+  class sets `isHero`. The speed is the length of the unit's velocity: the speed of a ship under
+  thrust, the coast velocity of a coasting ship, 0 for a unit that cannot move. The timer counts from the tick after the critical hit.
 - **Further hits:** a hit with damage above 0 that lands on a dying unit deals no damage and cuts 0.5 s from
   the timer (check at 0x4651f3, 0x468990; damage gate 0x465132-0x465147). A hit with no damage does nothing.
   A timer cut below 0 ends the phase on the next tick. Shots in flight at the unit still land (0x4ee620).
@@ -354,20 +377,20 @@ Every random draw goes through the combat world's seeded random source. A missin
 ## Coasting
 
 A ship with no thrust, a derelict, a dying unit, or one whose engines are destroyed, takes the no-thrust branch of the game's
-physics step (0x459440, checks 0x45969b-0x4596bf; ADR 0008). The branch tests the squared length of the
+physics step (0x459440, checks 0x45969b-0x4596bf; ADR 0011). The branch tests the squared length of the
 velocity vector (offset 0x140 of the physics object) against 0.01 (0x459c46). Below it the linear acceleration
 (0x158) is zeroed (0x459c59), so the ship keeps that residual speed. Otherwise the linear acceleration is the
 velocity normalized times the constant −2.0 at 0x5cc140 (0x459ca6-0x459cfe), with no heading term: the
 velocity slows against its own direction. The angular acceleration (0x164) is zeroed at 0x459c0a, so the
-current turn rate continues undamped and only turns the heading. A coasting ship therefore travels a straight
-line while its heading keeps turning. A turning derelict writes no velocity (0x466ca0), so the ship keeps
+three rotation rates continue undamped, so a rolling ship keeps rolling. A coasting ship therefore travels a
+straight line while it turns. A turning derelict writes no velocity (0x466ca0), so the ship keeps
 what it had. A ship that stands still when it loses thrust stays still.
 
 No order, stop, face, or player move gives a coasting ship thrust. A ship whose engines are repaired and that
 is not derelict takes orders again. The coast starts at the combat world's tick that finds the unit without
-thrust and runs on the world's fixed tick, so positions do not depend on frame rate. The view draws a
-coasting ship between its tick poses; the simulated pose stays on the tick. **Stand-in**: the position moves
-by the mean velocity of each tick (the half-step integration detail is medium confidence).
+thrust and runs on the world's fixed tick, so positions do not depend on frame rate. A ship that regains thrust
+keeps the velocity and the rates the coast left it. The view draws a ship between its tick poses; the simulated
+pose stays on the tick. A dying ship with working engines still turns from its bank.
 
 ## Damage nodes
 
@@ -445,7 +468,7 @@ particles' random source is the play run's seed (INV-0008).
 
 ## Not known
 
-- The attack maneuver within range, and yellow alert's extra validity check.
+- Yellow alert's extra validity check, and where yellow stance stops a unit moving.
 - Whether a player's attack order drops a target that turns derelict. The game's side check (0x42fb90,
   `task+0x110`) suggests it may, but the writer of that field was not found; the rule above stays.
 - What the `targetEnemyCraft` and `targetEnemyBuildings` keys do.

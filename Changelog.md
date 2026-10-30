@@ -120,3 +120,7 @@ damage nodes as the crew falls and as ship systems are destroyed, and a damage n
 or steam. A play script checks `dying`, and the state dump has the fields `coasting`, `dying`, `shieldDown`,
 and `damage`. A layout can start a unit damaged, and new layouts and play scripts show each effect. The
 rules are in [Combat rules](Combat-rules), and the play run steps are in [Play runs](Play-runs).
+
+## Ships fly by the game's flight model
+
+Ships in the map sandbox fly by the physics recovered from `Armada.exe` instead of a simple kinematic model. They accelerate against drag, bank into turns, and show pitch, yaw, and roll. Move orders follow the game's path planner around asteroid fields, belts, nebulae, black holes, and starbases. Nebulae slow a ship by their kind. Obstacle avoidance steers around ships, stations, and planets when the install turns it on. Attacking ships fly the game's attack state and dogfight. Ships of the Borg fly by their own branch. The play state dump gains `pitch=`, `yaw=`, and `roll=`. ADR 0011 supersedes ADR 0003, ADR 0008, and ADR 0009.

@@ -6,6 +6,7 @@ Open Armada is an open-source engine for Star Trek: Armada (2000), built on Godo
 
 - [Players](Players): how to run the engine on your install, starting with the map sandbox.
 - [Known limitations](https://codeberg.org/bomret/open-armada/wiki/Known-limitations): What the map sandbox does not do yet.
+- [Map sandbox](https://codeberg.org/bomret/open-armada/wiki/Map-sandbox): Open a map or layout as a live 3D scene, select units, and order ships.
 
 ## Modders
 

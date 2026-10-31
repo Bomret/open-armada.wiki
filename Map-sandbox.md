@@ -45,6 +45,7 @@ faulty value, such as `objects[2].team`, and no scene opens.
 - The effects of a fight. A hit on a unit with its shields up flashes a shield effect around the unit, colored from red to green by the shields left. A beam on a unit without shields shows a hull hit sprite. A unit whose shield generator is destroyed shows a shield-down overlay until the generator works again.
 - A unit that a critical hit dooms stays on the map for 3 seconds (5 for a fast unit or a hero class), shows small explosions on itself, and then shows its fireball and leaves the map.
 - The wear of a ship. A crew that falls shows crew damage nodes on the ship model, and a destroyed ship system shows the damage nodes of that system. A damage node can spray venting plasma or steam from the ship.
+- The sounds of a fight. A weapon's fire sound and a fireball's sound fade with their distance from the camera, as the game fades them, and come from their direction. A fire sound follows its ship. A sound beyond 2000 units from the camera in the stock install is silent, and one that starts that far away is never heard.
 
 ## Controls
 
@@ -74,6 +75,8 @@ slows at a fixed rate while its rotation continues. A ship of the Borg flies by 
 The camera reads its heights, limits, and rates from the install's `RTS_CFG.h`, and the path planner and the
 obstacle avoidance read their keys from it too. Ships move with the coefficients of their physics definitions and
 of `fastphys.odf`.
+Combat sounds fade by the rolloff and the minimum and maximum distance of the install's `audio.odf`. A missing
+file or value takes the game's default and is reported.
 
 ## Approximations
 
@@ -87,4 +90,8 @@ These parts are stand-ins until the game's own behavior is known:
 - Parts of the shield effect and the dying phase: the shape of the shield around a unit, the point where a shield effect sits, the point and size of a small explosion, and the rate of a damage spray. The page Combat rules marks each as a stand-in.
 - The shield-down overlay draws the overlay model's own texture under a white color. Whether the game draws it plain white is not known.
 - A move order aimed outside the map goes to the nearest point of the map's edge.
+- The curve of a combat sound's fade between its minimum and maximum distance. The game leaves that curve to
+  DirectSound, which documents none, so the sandbox uses its own. A sound straight ahead is lifted by 3 dB to
+  play as loud in each ear as the game plays it, so a sound off to one side is up to 3 dB louder in the near ear.
+
 

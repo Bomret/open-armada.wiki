@@ -124,3 +124,11 @@ rules are in [Combat rules](Combat-rules), and the play run steps are in [Play r
 ## Ships fly by the game's flight model
 
 Ships in the map sandbox fly by the physics recovered from `Armada.exe` instead of a simple kinematic model. They accelerate against drag, bank into turns, and show pitch, yaw, and roll. Move orders follow the game's path planner around asteroid fields, belts, nebulae, black holes, and starbases. Nebulae slow a ship by their kind. Obstacle avoidance steers around ships, stations, and planets when the install turns it on. Attacking ships fly the game's attack state and dogfight. Ships of the Borg fly by their own branch. The play state dump gains `pitch=`, `yaw=`, and `roll=`. ADR 0011 supersedes ADR 0003, ADR 0008, and ADR 0009.
+
+## fix/sound-falloff
+
+Combat sounds in the map sandbox and in play runs play at the game's fade. The fade comes from the
+install's `audio.odf`: full level within the minimum distance, quieter beyond it, and silent beyond the
+maximum distance. A playing sound follows the camera and its ship. A sound that starts beyond its maximum
+distance is never heard. In the stock install, a station's fireball at the camera's opening distance
+plays about 13 dB louder than before.

@@ -7,12 +7,15 @@ Open Armada rebuilds Star Trek: Armada (2000) as an engine on Godot 4. It ships 
 | v0.1 | Model viewer: ships and stations load from the original model files with their textures. |
 | v0.2 | Asset layer: every runtime data file the later milestones need loads from the install and previews in the asset browser. |
 | v0.3 | Map sandbox: maps load, ships can be selected and moved. |
-| v0.4 | Combat: weapons, special weapons, shields, crew, and damage; warp travel; and the forces that move ships, such as black holes, tractor beams, and collisions. |
+| v0.4a | Combat: weapons, shields, crew loss, damage, and explosions. |
+| v0.4b | Special weapons and the timed effects behind them. |
+| v0.4c | Boarding, map hazards, warp travel, and the forces that move ships, such as black holes, tractor beams, and collisions. |
 | v0.5 | Economy and building: mining, crew, construction, the tech tree, fog of war. |
 | v0.6 | Skirmish AI: the first playable game. |
 | v0.7 | Interface and front end: menus, the in-game interface, saving and loading. |
 | v0.8–v0.9 | Campaign by race. |
 | v1.0 | The finale and builds for macOS, Windows, and Linux. |
+| not planned | Multiplayer and replays. |
 
 ## v0.2: asset layer
 
@@ -57,8 +60,8 @@ Open in the index:
 | 0x44afc0–0x4548d0 | Map objects: nebulas, ion storms, wormholes, planets, scrap | 324 |
 | 0x50c950–0x51e000 | Explosions (shared with v0.5 building effects) | 359 |
 
-Suggested split: v0.4a weapons, shields, damage, explosions; v0.4b specials and timed effects;
-v0.4c boarding, hazards, warp.
+v0.4 ships in three steps: v0.4a weapons, shields, crew loss, damage, and explosions; v0.4b special
+weapons and timed effects; v0.4c boarding, hazards, and warp.
 
 ### v0.5: economy and building
 

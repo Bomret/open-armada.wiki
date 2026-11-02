@@ -132,3 +132,12 @@ install's `audio.odf`: full level within the minimum distance, quieter beyond it
 maximum distance. A playing sound follows the camera and its ship. A sound that starts beyond its maximum
 distance is never heard. In the stock install, a station's fireball at the camera's opening distance
 plays about 13 dB louder than before.
+
+## Ship and station capture
+
+In the map sandbox, selected units can beam crew onto another ship or station. Press the transport key
+(T) and click the target. A boarding party fights the target's crew by the rule recovered from
+`Armada.exe`. A hostile ship or station whose crew is overwhelmed joins the boarding team, takes its race
+and team color, and is attacked by its former teammates. A transport onto an own or allied unit moves crew
+to it. The sandbox shows the transport effect and plays its sounds. Play scripts order a transport with the
+`transport` step and check a unit's team with `expect`. The rules are in [Combat rules](Combat-rules).

@@ -141,3 +141,14 @@ In the map sandbox, selected units can beam crew onto another ship or station. P
 and team color, and is attacked by its former teammates. A transport onto an own or allied unit moves crew
 to it. The sandbox shows the transport effect and plays its sounds. Play scripts order a transport with the
 `transport` step and check a unit's team with `expect`. The rules are in [Combat rules](Combat-rules).
+
+## Borg assimilation
+
+In the map sandbox, a Borg unit can run its special weapons. A selected Borg cube turns on its Holding Beam
+(F4, then a click on an enemy ship in range): the beam freezes the target in place and sends boarding parties
+through its shields. When the parties outnumber the crew, the ship joins the cube's team and becomes Borg, with
+the `borg` overlay. A Borg Assimilator's Auto-Assimilator (F3) drains an enemy ship's crew into its own instead,
+without capturing it, and the crew it cannot hold goes into the team's crew pool. Starbases fill that pool over
+time. Each unit has special energy that the weapons spend. Each running weapon shows its beam model and plays its
+fire sound. Play scripts order a weapon with the `special` step and read the energy, the pool, and the race with
+`expect`. The rules are in [Combat rules](Combat-rules).

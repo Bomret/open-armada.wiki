@@ -1,6 +1,6 @@
 The rules by which the game turns weapon fire into hits, shield loss, crew loss, system damage, and
 destruction (ADR 0004). They cover beam weapons (`classLabel` `cannon`), torpedo launchers (`launcher`),
-shields, ship systems, crew, derelicts, and repair. Special weapons and boarding are not covered.
+shields, ship systems, crew, derelicts, and repair. Special weapons and the crew pool are covered below. Transport and boarding are not covered.
 
 The rules were recovered from `Armada.exe` of the 1.2 install (SHA-256
 `c5f32464c6b4322469d79ba19d33f26fde67b5c06ca2ee24a071cd67a52a88b5`) and are restated here in our own
@@ -465,6 +465,61 @@ until the node shows again, since what the game does to them is not recovered. T
 tick after the node shows spawns a particle (the start value is set outside 0x575400, not recovered). The three
 angles turn the direction as roll about Z, then pitch about X, then yaw about Y (the order is not recovered). The
 particles' random source is the play run's seed (INV-0008).
+
+## Special energy
+
+Every unit carries special energy, a reserve that special weapons spend. The unit's definition sets the
+maximum (`maxSpecialEnergy`) and the points regained per second (`specialEnergyRate`). A definition with
+neither has 0 and 0 and no special energy. Each tick adds the rate times the tick's seconds, never above the
+maximum, so the value after a span does not depend on the frame rate. **Stand-in**: a unit starts at its
+maximum, and the regain runs for every unit still on the map; the game's start value and its conditions for
+the regain are not recovered.
+
+## Special weapons
+
+A special weapon is a `toggleweapon` with `special = 1`. It gives a unit an effect that runs on a chosen
+target until it ends, at a cost in special energy. The sandbox runs two: the Borg cube's Holding Beam and the
+Borg Assimilator's Auto-Assimilator. Every other special weapon is left out.
+
+**Use.** The player presses the weapon's key (`fire_special_1` to `fire_special_6` in `Input.map`, F4 for the
+Holding Beam and F3 for the Auto-Assimilator) and left-clicks a target. A running weapon is turned off by its
+key, with no refund. The weapon starts only on an enemy ship within its range, while the unit holds the
+weapon's cost, and it spends the cost once. A friendly, neutral, or station target, a target out of range, and
+the unit itself start nothing and spend nothing. **Inferred**: the per-unit handling of a selection and the end
+of the wait on a right-click copy the transport order's.
+
+**Drain and end.** While a weapon runs it takes its cost times the tick's seconds from the special energy. It
+ends when the energy cannot cover a tick, when its target is destroyed or joins the unit's team, when the target
+is out of range (the Holding Beam's range times 1.33), and when its unit is destroyed or captured. A unit runs
+one special weapon at a time.
+
+**Holding Beam.** The beam records the target's position and heading on its first tick and resets them every
+tick, so the target stays in place. Its speed and orders stay, so the ship moves on from where it was held when
+the beam ends. After a delay of 1 s the beam sends a boarding party of 20 crew from the unit every second, as
+long as the unit keeps at least 25 crew. The party lands at once, ignores the target's shields, and fights by
+the boarding rule. A party that outnumbers the target's crew gives the ship the unit's team and race. A Borg
+unit therefore assimilates the ship: its race becomes `borg` and it shows its `borg` overlay. Assimilation is a
+capture, not a separate mechanic. The capture ends the beam.
+
+**Auto-Assimilator.** Each tick the weapon moves the tick's seconds times the weapon's rate of crew (5 per
+second for the Assimilator) from the target to the unit, never more than the target holds. A target whose
+crew falls below one is derelict, and the weapon ends. The unit takes crew up to its maximum crew. The rest
+goes into its team's crew pool. The target keeps its team and race: the weapon never captures. It ends when the
+target is derelict or has no defined maximum crew, joins the unit's team, or is out of the weapon's reach. It also
+ends when the energy is spent. A starbase never starts it.
+
+**Effect.** A running weapon shows its beam model (`wholdbm.sod` and `wborgbor.sod`) between a hardpoint of the
+unit and the target's center, stretched to span the distance, and plays its fire sound once at the start. A
+model or sound the install lacks is a gap, and the weapon works without it.
+
+## Crew pool
+
+Each team has a crew pool: crew held outside its units, capped by `cfgMaxCrew` of `RTS_CFG.h`. The
+Auto-Assimilator adds to it the crew its unit cannot hold, and crew beyond the cap is lost. Each live starbase
+adds the tick's seconds times its race's `crewAccumulationRate` and `planetCrewAccumulationModifier` to the pool
+of its current team; a Borg Nexus adds 5.25 crew per second. A captured starbase fills its new team's pool.
+**Stand-in**: every pool starts at 0, the cap is 99999 where the install sets none, and a starbase is a unit
+whose definition sets `is_starbase`.
 
 ## Not known
 

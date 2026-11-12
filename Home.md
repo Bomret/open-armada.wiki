@@ -19,3 +19,4 @@ Open Armada is an open-source engine for Star Trek: Armada (2000), built on Godo
 - [Roadmap](Roadmap): the milestones and what each delivers.
 - [Selection display](Selection-display): how the game draws the status of units in the world.
 - [Changelog](Changelog): what each feature added, one section each.
+- [Play runs](https://github.com/Bomret/open-armada/wiki/Play-runs): How a play run replays a script under Movie Maker, and what it writes

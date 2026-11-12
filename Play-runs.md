@@ -17,9 +17,11 @@ Agents verify what a player sees or hears in the sandbox with a play run. They u
 
 ## Play scripts
 
-A play script has one step per line, run in file order. `wait <seconds>` advances simulated time. Other steps select units by click or box, order a move or an attack, press or hold a key, scroll and turn the camera, take a named screenshot, write a state dump, and expect a value of a unit's state. The values `expect` checks include `dying` (`true` from a critical hit until the unit leaves the map) and `destroyed` (`true` once the unit has left the map).
+A play script has one step per line, run in file order. `wait <seconds>` advances simulated time. Other steps select units by click or box, order a move or an attack, press or hold a key, scroll and turn the camera, take a named screenshot, write a state dump, and expect a value of a unit's state. `hover <unit>` moves the mouse onto a unit without a click, and `leave` moves it out of the window. The values `expect` checks include `dying` (`true` from a critical hit until the unit leaves the map) and `destroyed` (`true` once the unit has left the map).
 
 A step names a unit by its map label, or by its class when the label is empty. When a name repeats, `name#k` is the k-th unit of that name in map order.
+
+The real mouse plays no part in a play run. The run keeps a play pointer instead: the point where its last mouse step left the cursor. A click, a box drag, a camera turn, a mouse-wheel scroll, and a `hover` each move it, and a key step or a failed step leaves it. The selection display shows through the unit under the play pointer, so a script can take screenshots of the shield bars and crew dots a player sees when hovering. Before the run's first mouse step, after a `leave`, and on the edge of the window, the play pointer hovers nothing. The team's bars and the crew dots fade in, so a script waits more than half a second after a hover before such a screenshot. `play/hover.play` on `layouts/hover.jsonc` shows each case.
 
 ## Results
 

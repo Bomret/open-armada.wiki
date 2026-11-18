@@ -1,8 +1,7 @@
 # Asset loading
 
 The asset check (`godot-mono --headless --path . -- --check --game "$ARMADA_DIR"`) loads every asset of an
-install and then checks how the assets and files relate. It exits 0 when no asset failed and no file is
-unclassified. Unresolved references and unsupported assets are listed and do not fail it.
+install and then checks how the assets and files relate. It exits 0 when nothing failed: no asset failed, the archives and the index are sound, the install can be listed and classified, every asset's list of the files it reads can be read, and no file is unclassified. A failed read of one asset fails the check and the rest of the install is still classified. Unresolved references and unsupported assets are listed and do not fail it.
 
 ## Classification
 
@@ -60,7 +59,7 @@ reads the folder as an install. The game files of that folder are byte-identical
 the check exits 0 on it.
 
 The files GOG adds beside the game are out of scope (group "GOG wrapper"): `goggame-*` metadata, the
-`ipxwrapper-*` and `directplay-*` files, `firewall.cmd`, `firewall_u.cmd`, `dxcfg.ini`, and the folders
+`ipxwrapper-*` and `directplay-*` files, `firewall.cmd`, `firewall_u.cmd`, `dxcfg.ini`, `goglog.ini`, `webcache.zip`, and the folders
 `__redist`, `__support`, `app`, `commonappdata`, and `tmp`. `Armada.exe` names none of them. `manual.pdf` is
 out of scope as help. `Armada.prf` is known but not loaded (display preferences).
 

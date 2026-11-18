@@ -12,6 +12,7 @@ Open Armada is an open-source engine for Star Trek: Armada (2000), built on Godo
 
 - [Modders](Modders): how the engine reads an install, and the file formats it decodes.
 - [Combat rules](https://github.com/Bomret/open-armada/wiki/Combat-rules): The rules for hits, shields, crew, systems, and the attack order.
+- [Asset loading](https://github.com/Bomret/open-armada/wiki/Asset-loading): how the asset check loads and classifies an install
 
 ## Developers
 

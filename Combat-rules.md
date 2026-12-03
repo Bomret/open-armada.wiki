@@ -140,6 +140,10 @@ A weapon fires when its reload delay has passed and its unit holds a target (0x5
 beyond the target the unit holds. Each reload gives one shot, from one hardpoint of the weapon's
 `weaponHardpointsN` key, never one shot from each.
 
+The same routine fires a special weapon (see Special weapons) only while the weapon's switch is on and its unit's
+special energy is at least the shot's cost, the ordnance's `specialEnergyCost`. Each shot spends that cost from the
+unit's special energy (0x509bd0).
+
 The weapon fires only when one of its hardpoints is within the weapon's own `range` of the target's center
 (0x50a520, 0x50a290). The distance runs from the hardpoint to the target's center, not surface to surface,
 so a target that unit selection picked can still be out of every weapon's reach. The shot leaves from the
@@ -190,8 +194,9 @@ The ordnance definition's `classLabel` decides how a shot travels.
   target by `omegaTurn` and `seekTime`, and hits on contact with its target, or with the target's shield
   bubble while the shields are up (0x4ed46b). It deals no damage when `lifeSpan` ends first (0x4ed174),
   so a fast target can outrun it.
-- **Poleron torpedo** (`polerontorpedo`) flies as a torpedo, and **pulse phaser** (`pphaser`) flies
-  straight at `shotSpeed` and hits on contact (**stand-in** for both).
+- **Poleron torpedo** (`polerontorpedo`) is the ordnance of a special weapon, which the sandbox does not fire until
+  its family is built (see Special weapons). A shot of that class flies as a torpedo (**stand-in**).
+- **Pulse phaser** (`pphaser`) flies straight at `shotSpeed` and hits on contact (**stand-in**).
 
 A flying shot touches a unit whose model has no meshes (radius 0) within 5 world units of its center, so
 such a unit can be hit (**stand-in**; the game's collision radius is not known).
@@ -483,9 +488,16 @@ the regain are not recovered.
 
 ## Special weapons
 
-A special weapon is a `toggleweapon` with `special = 1`. It gives a unit an effect that runs on a chosen
-target until it ends, at a cost in special energy. The sandbox runs two: the Borg cube's Holding Beam and the
-Borg Assimilator's Auto-Assimilator. Every other special weapon is left out.
+A special weapon is a weapon definition with `special = 1`, whatever its `classLabel` (`cannon`, `launcher`,
+`toggleweapon`, or another). The game fires one only while its switch is on and the unit's special energy covers each
+shot (see Firing). Its ordnance decides what the sandbox runs it as. The sandbox runs two: the Borg cube's Holding
+Beam and the Borg Assimilator's Auto-Assimilator. Each gives a unit an effect that runs on a chosen target until it
+ends, at a cost in special energy.
+
+Every other special weapon, such as the Vor'cha's poleron, is left out of its unit's weapons and reported as one
+warning in the run log that names the weapon and lists the units that carry it. Such a weapon never fires and spends
+no special energy, and the unit fights with its other weapons. A unit whose only weapons are such special weapons
+takes no attack order. A `special` value that is no whole number is reported and read as 0.
 
 **Use.** The player presses the weapon's key (`fire_special_1` to `fire_special_6` in `Input.map`, F4 for the
 Holding Beam and F3 for the Auto-Assimilator) and left-clicks a target. A running weapon is turned off by its

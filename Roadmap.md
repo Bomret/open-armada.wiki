@@ -1,145 +1,213 @@
 # Roadmap
 
-Open Armada rebuilds Star Trek: Armada (2000) as an engine on Godot 4. It ships no game content and reads the files of an install the player owns. Each milestone ends in a tagged, archivable state with a check that shows it works.
+This page is the published view of the roadmap in the repository, [`docs/roadmap.md`](https://github.com/Bomret/open-armada/blob/main/docs/roadmap.md). A change to the roadmap is made there, never on this page.
 
-| Milestone | Delivers |
-|---|---|
-| v0.1 | Model viewer: ships and stations load from the original model files with their textures. |
-| v0.2 | Asset layer: every runtime data file the later milestones need loads from the install and previews in the asset browser. |
-| v0.3 | Map sandbox: maps load, ships can be selected and moved. |
-| v0.4a | Combat: weapons, shields, crew loss, damage, and explosions. |
-| v0.4b | Special weapons and the timed effects behind them. |
-| v0.4c | Boarding, map hazards, warp travel, and the forces that move ships, such as black holes, tractor beams, and collisions. |
-| v0.5 | Economy and building: mining, crew, construction, the tech tree, fog of war. |
-| v0.6 | Skirmish AI: the first playable game. |
-| v0.7 | Interface and front end: menus, the in-game interface, saving and loading. |
-| v0.8–v0.9 | Campaign by race. |
-| v1.0 | The finale and builds for macOS, Windows, and Linux. |
-| not planned | Multiplayer and replays. |
+This roadmap orders the work of Open Armada toward the [skirmish release](https://github.com/Bomret/open-armada/blob/main/CONTEXT.md#roadmap). The
+milestones M1 to M11 lead to that release. The original's interface and the campaign missions follow it.
 
-## v0.2: asset layer
+## How the roadmap works
 
-The engine reads the original files at runtime through its own readers. One game file system covers loose folders, the two archives, and the override layer, and finds files regardless of case. The asset check loads every in-scope file headlessly and reports each failure with its name and reason; the asset browser previews each kind of asset to show its meaning was understood.
+After the asset layer, the map sandbox, and combat, the game grows one playable loop at a time, and the
+economy comes first ([ADR 0012](https://github.com/Bomret/open-armada/blob/main/docs/adr/0012-milestones-grow-by-playable-loop-economy-first.md)). Each
+[milestone](https://github.com/Bomret/open-armada/blob/main/CONTEXT.md#roadmap) ends in a mode that a person can run and check by hand. A minimal stand-in
+interface of Godot controls and mouse picks issues the orders of each loop, and play scripts drive it
+([ADR 0006](https://github.com/Bomret/open-armada/blob/main/docs/adr/0006-play-runs-drive-the-sandbox-through-its-input.md)). The stand-in interface reads none of
+the original's panels.
 
-In scope: models, textures, bitmaps, the palette, sounds, maps with their start positions, camera paths, and overview images, object definitions and tech trees, sprite tables, interface configurations, settings files, text tables, key and label maps, fonts, cursors, and mission objective texts.
+The project plans each milestone as its own feature, with its own `/superdev:plan` interview and its own
+feature label. The roadmap has no dates. Its one record of progress is the list of finished milestones under
+[Done milestones](#done-milestones), which holds M1 to M3 and carries no other status. The next milestone is
+the first one after them. The pull requests and the issue tracker show the progress of each milestone.
 
-Not in v0.2: video, the help system, AI plans, and the compiled mission and AI scripts.
+Housekeeping plans, such as tests, code style, and hygiene, run between milestones. A housekeeping plan
+never runs ahead of the next milestone's plan.
 
-## Scope per milestone
+Every milestone covers the four playable stock races: Federation, Klingon, Romulan, and Borg. The other
+races of `races.odf` follow with the campaign missions.
 
-The sections below list each milestone's topics, the game classes behind them, and the address ranges of `Armada.exe` the program index has not covered yet, with their function count in the dump. The count sizes the reading work.
+Emulator reference values
+([open-settlers ADR 0008](https://github.com/Bomret/open-settlers/blob/main/docs/adr/0008-reference-values-come-from-emulating-the-original.md))
+attach to the first milestone whose rule yields values that a misreading of the program could fake. The plan
+of that milestone names the need.
 
-### v0.4: combat
+Open Settlers is the sister project whose roadmap this one follows. Its decisions are cited as
+"open-settlers ADR NNNN" with a link. Open Armada's own ADRs of the same numbers record other decisions, for
+example [ADR 0008](https://github.com/Bomret/open-armada/blob/main/docs/adr/0008-ships-without-thrust-coast.md) and
+[ADR 0011](https://github.com/Bomret/open-armada/blob/main/docs/adr/0011-ships-fly-by-the-games-flight-model.md).
 
-Topics:
-- Weapons: phasers, pulse phasers, cannons, torpedoes (photon, poleron, probe, ion storm), missiles,
-  mines, point defense, beam toggles. Missing: pulse phaser shot flight, the poleron class.
-- Shields and damage: shield effect, the 5 ship systems, system damage and repair, crew loss.
-- Special weapons, one class each: `CloakingDevice`, `PhaseCloakDevice`, `DetectCloak`, `TractorBeam`,
-  `HoldingBeam`, `GravityMine`, `AntiMatterMine`, `ShockwaveCannon`, `RepulsionField`, `RepulsionWave`,
-  `ChainPulsar`, `PsychonicBlast`, `Myotron`, `Nanites`, `TemporalDisplacement`, `TranswarpDrive`,
-  `TranswarpConduit`, `WormholeGenerator`, `BlackHoleCreator`, `ShieldHarmonic`, `ShieldInversion`,
-  `ShieldRemodulation`, `ShieldGenDisruptor`, `EnergyShieldConverter`, `PositronicJammer`,
-  `ComputerOverride`, `TargetOverride`, `ContainmentBreach`, `WarpCoreOverload`, `SelfDestruct`,
-  `PlasmaOverdrive`, `ReflectWeapon`, `RegenerationWeapon`, `UtritiumBall`/`UtritiumBeam`,
-  `IonStormTorpedo`, `MicroOrganism`, `DeathChant`, `HoloEmitter`, `AreaEffect*`, `Artillery`.
-- Timed effects behind the specials: `TimedDisable`, `TimedDrain`, `TimedChangeTeam`, `TimedHyper`,
-  `TimedInvincible`, `TimedPause`, `TimedScrambleInterface`, `TimedGiveVision`, `TimedHoloEffect`,
-  `SlowEffect`, `VampireEffect`, `NaniteEffect`, `ConvertEffect`, `HideEffect`.
-- Boarding: `BoardingParty`, `KlingonCommandoTeam`, `FedRepairTeam`, `RomulanSpy`.
-- Explosions: `FireballExplosion`, `ShockwaveExplosion`, `OmegaExplosion`, scrap.
-- Forces and map hazards: black holes, wormholes, ion storms, nebula damage and disables, collisions.
-- Warp travel.
+The roadmap rests on these recorded decisions and invariants:
 
-Open in the index:
-| Range | Contents | Functions |
-|---|---|---|
-| 0x4d9010–0x4e9350 | Special weapons | 717 |
-| 0x55ef00–0x5648b0 | Timed effects, special flags | 245 |
-| 0x462d80–0x469a40 | Ship code: cloaking, boarding, officers, other orders | 120 |
-| 0x44afc0–0x4548d0 | Map objects: nebulas, ion storms, wormholes, planets, scrap | 324 |
-| 0x50c950–0x51e000 | Explosions (shared with v0.5 building effects) | 359 |
+- Decisions: [ADR 0001](https://github.com/Bomret/open-armada/blob/main/docs/adr/0001-read-original-files-at-runtime.md),
+  [ADR 0004](https://github.com/Bomret/open-armada/blob/main/docs/adr/0004-combat-follows-rules-recovered-from-the-game.md),
+  [ADR 0006](https://github.com/Bomret/open-armada/blob/main/docs/adr/0006-play-runs-drive-the-sandbox-through-its-input.md), and
+  [ADR 0012](https://github.com/Bomret/open-armada/blob/main/docs/adr/0012-milestones-grow-by-playable-loop-economy-first.md).
+- Invariants: [INV-0001](https://github.com/Bomret/open-armada/blob/main/docs/invariants.md#inv-0001), [INV-0003](https://github.com/Bomret/open-armada/blob/main/docs/invariants.md#inv-0003),
+  [INV-0008](https://github.com/Bomret/open-armada/blob/main/docs/invariants.md#inv-0008), and [INV-0013](https://github.com/Bomret/open-armada/blob/main/docs/invariants.md#inv-0013).
 
-v0.4 ships in three steps: v0.4a weapons, shields, crew loss, damage, and explosions; v0.4b special
-weapons and timed effects; v0.4c boarding, hazards, and warp.
+Each of M4 to M11 states its goal and these parts:
 
-### v0.5: economy and building
+- **Runnable mode:** what a person can run at the end of the milestone.
+- **Done when:** the observable outcome that ends the milestone, and whether checking it needs an install.
+- **Depends on:** the earlier milestones it builds on.
+- **Investigate:** the parts of `Armada.exe` where the milestone's investigation starts, cited by the
+  ranges and anchors of the [program index](https://github.com/Bomret/open-armada/blob/main/docs/rules/program-index.md), "Unexplored". A milestone with a
+  [scope file](https://github.com/Bomret/open-armada/blob/main/docs/milestones/AGENTS.md) links it here.
 
-Topics:
-- Resources: dilithium mining (`MiningStation`, `MiningBeam`, `MiningQueueManager`), freighters,
-  `Scavenger`, `ResearchPod`, crew production at starbases.
-- Construction: `ConstructionRig`, `ConstructionObject`, `WorkerBee`, `Ghost` (placement),
-  `BuildingEffect`, `Shipyard`, `Starbase`, `Producer`, queue managers.
-- Research: `ResearchStation`, `UpgradeClass`, `TechnologyTree` (key `techlvl_odf`).
-- Fog of war: `Fog`, `Shroud`, `Cloak_Fog`, `ScanGrid`, `SensorArray`, line of sight.
+## Done milestones
 
-Open in the index:
-| Range | Contents | Functions |
-|---|---|---|
-| 0x454970–0x45fb80 | Buildings, support ships, mining, research | 330 |
-| 0x446d70–0x44a7e0 | Fog, shroud, scan grid, tech tree | 107 |
-| 0x5547e0–0x55b830 | Queue managers, parameter database | 128 |
-| 0x50c950–0x51e000 | Building effects, ghosts, worker bees | (see v0.4) |
+### M1 Assets
 
-### v0.6: skirmish AI
+M1 reads the files of an install through the engine's own readers.
 
-Topics:
-- Strategic AI: `AiMission`, `Inst4XMission`, `Goal` and its kinds (`AttackGoal`, `AttackBaseGoal`,
-  `DefendGoal`, `EscortGoal`, `ExploreGoal`, `ResourceGoal`), `STAgent`, `Squad`, `Squad_Strength`,
-  `Scheduler`, `CombatSituation`, `AI_Team`, `AI_Base_Building`.
-- AI plans (`aip.cpp`, `AIP_Manager.cpp`, `AiTaskAdjItem`, `SimAdjItem`, `TimeAdjItem`) — deferred from
-  v0.2; the `.aip` reader belongs here.
-- Salvage and starbase AI: `SalvageProcess`, `StarbaseProcess`, `CraftProcess`.
-- Wormhole-pair path planning 0x40bd40–0x40c570.
-- Win and loss conditions for a skirmish, game events.
+- **Runnable mode:** the asset browser and the headless asset check (`README.md`,
+  [Run the asset browser](https://github.com/Bomret/open-armada/blob/main/README.md#run-the-asset-browser) and
+  [Check an install](https://github.com/Bomret/open-armada/blob/main/README.md#check-an-install)).
 
-Open in the index:
-| Range | Contents | Functions |
-|---|---|---|
-| 0x401570–0x4233b0 | Strategic AI | 808 |
-| 0x430710–0x436000 | Salvage and starbase AI | 160 |
-| 0x43d160–0x4434d0 | Game events, program loop | 85 |
+### M2 Map sandbox
 
-### v0.7: interface and front end
+M2 opens a map or a layout as a live 3D scene.
 
-Topics:
-- In-game interface: `ControlPanel`, `MapRadar`, `ShipDisplay`, `CommDisplay`/`CommBar`,
-  `OfficerDisplay`, `CrewDisplay`, `DilithiumDisplay`, `ObjectivesDisplay`, `BridgeDisplay`,
-  `ConstructionBar`, `OverView`, `CursorInterface`, buttons and text widgets.
-- Cameras: `GameCamera`, `Armada_Camera`, `ParabolicCamera`, `CameraTrack`.
-- Shell menus: `Shell_Instance`, `ShellButton`, combo boxes, `UserProfile`, settings.
-- Save and load: `LoadSaveGame.cpp`.
-- Music: `JukeBox`, `AudioMusic2D`, `AudioStream2D`.
+- **Runnable mode:** the map sandbox on a map or a layout (`README.md`,
+  [Run the map sandbox](https://github.com/Bomret/open-armada/blob/main/README.md#run-the-map-sandbox) and [Open a layout](https://github.com/Bomret/open-armada/blob/main/README.md#open-a-layout)).
 
-Open in the index:
-| Range | Contents | Functions |
-|---|---|---|
-| 0x47ea90–0x4b0280 | In-game interface | 860 |
-| 0x51eca0–0x552000 | Shell, multiplayer setup, save and load | 515 |
-| 0x477a20–0x47ea10 | Cameras, cinematics, video (shared with v0.8) | 194 |
-| 0x5abbc0–0x5b7b10 | Audio rest, jukebox, credits, starfield | 185 |
+### M3 Combat
 
-### v0.8–v0.9: campaign by race
+M3 runs the combat rules in the map sandbox: attack, damage, capture, assimilation, special weapons, and
+forced motion ([combat rules](https://github.com/Bomret/open-armada/blob/main/docs/rules/combat-rules.md)).
 
-Topics:
-- Mission scripts: `Cineractive`, `CinematicCamera`, `CinematicView`, `ShotDirector`, `ScreenFade`,
-  compiled mission scripts (deferred from v0.2), objectives, debriefing (`DebriefingData.cpp`).
-- Video: `PlayVideo` (deferred from v0.2).
-- Per race: the race's missions in order.
+- **Runnable mode:** the map sandbox with combat, and play runs that drive it
+  (`README.md`, [Run a play script](https://github.com/Bomret/open-armada/blob/main/README.md#run-a-play-script)).
 
-Open in the index:
-| Range | Contents | Functions |
-|---|---|---|
-| 0x4f15d0–0x500300 | Utilities incl. cineractive scripts, parser | 349 |
-| 0x477a20–0x47ea10 | Cinematics, video | (see v0.7) |
+## Milestones to the skirmish release
 
-### v1.0: finale and builds
+### M4 Event store
 
-Topics: the final missions, credits (`Credits3D`), builds for macOS, Windows, and Linux.
+M4 records every change that a combat rule makes to a unit in one store: damage, capture, assimilation,
+forced motion, and debris. A play script reads a unit's history from that store.
 
-### Not on the roadmap
+The names "event store" and "thing identifier" are working names, after
+[open-settlers ADR 0011](https://github.com/Bomret/open-settlers/blob/main/docs/adr/0011-the-engine-records-what-changed-and-why.md).
+The plan of M4 settles them against the glossary, where "event" is an _Avoid_ word of
+[Log entry](https://github.com/Bomret/open-armada/blob/main/CONTEXT.md#tools) and the unit term is [Unit](https://github.com/Bomret/open-armada/blob/main/CONTEXT.md#game-data).
 
-- Multiplayer: 0x4bb000–0x4d8fe0, 749 functions (`Transport*`, `NetSocket`, `SyncManager`,
-  `NetRoundStore`, `TransportReplay`, `FileTransfer*`, WON lobby). Replays sit on the same transport.
-- Storm3D rest: 0x576450–0x5a6200, 1,031 functions (devices, lights, LOD). Mostly replaced by Godot; read
-  only where a rule (LOD, lighting) shows on screen.
+A thing identifier addresses a unit that is created during a run. Such a unit has no layout label and no
+map order to be named by (`README.md`, [Run a play script](https://github.com/Bomret/open-armada/blob/main/README.md#run-a-play-script)). `select <layout
+name>` and every other step of the existing play scripts that names a unit by its layout name keep working.
+
+- **Runnable mode:** the map sandbox with combat, and play runs that read a unit's history.
+- **Done when:** a play script reads a unit's history in the combat sandbox. Every checked-in play script
+  writes byte-identical state dumps before and after M4. A play run of each script before and after the
+  change shows it, and [INV-0008](https://github.com/Bomret/open-armada/blob/main/docs/invariants.md#inv-0008) makes that comparison meaningful. Checking this
+  outcome needs an install.
+- **Depends on:** M3.
+- **Investigate:** none. The store is owned by the engine. M4 lands on `main` before any economy rule.
+
+### M5 Dilithium loop
+
+M5 adds the smallest economy loop that reaches combat. A layout places a starbase, a mining station, a
+shipyard, and a dilithium moon. A freighter mines the moon into the mining station. The shipyard spends the
+team's dilithium and crew on a warship, and the existing combat runs that warship.
+
+No stock starbase builds a warship. The `buildItem<N>` keys of `fbase`, `kbase`, `rbase`, and `bbase` list
+only the race's construction ship, its freighter, and the officer upgrades. So the layout places the
+shipyard, and construction is a later milestone.
+
+- **Runnable mode:** the map sandbox on a layout with the loop's units, with stand-in controls that order a
+  freighter to mine and a shipyard to build.
+- **Done when:** a play script follows a freighter over several trips between the moon and the mining
+  station through the store of M4. The team's dilithium grows from the freighter's deliveries. The shipyard
+  builds a warship that costs the team its dilithium and crew, and the warship fights under the existing
+  combat rules. The rule tests need no install. Checking the play run needs an install.
+- **Depends on:** M4.
+- **Investigate:** the buildings and support ships 0x454970–0x45fb80, the starbase process
+  0x430710–0x436000, and the scrap of the map objects 0x44afc0–0x4548d0. Scope:
+  [M5 scope](https://github.com/Bomret/open-armada/blob/main/docs/milestones/m5-dilithium-loop.md).
+
+### M6 Construction
+
+M6 adds construction. Construction ships build mining stations and shipyards, and a game starts from a
+race's stock starting units.
+
+- **Runnable mode:** a game on a map that starts each team from its race's stock starting units, where a
+  person orders a construction ship to build a mining station and a shipyard.
+- **Done when:** a construction ship builds a mining station and a shipyard at points a person picked, and
+  both then run the loop of M5. Checking the game needs an install.
+- **Depends on:** M5.
+- **Investigate:** the construction rigs of 0x454970–0x45fb80, the worker bees of 0x50c950–0x51e000, and
+  the `StartLocations` reader 0x4c0a50.
+
+### M7 Officers and crew
+
+M7 adds officers. A build charges its officer cost, and a team gains officers and crew by the game's rules.
+
+- **Runnable mode:** the game of M6, with the officers of each team in the state dump.
+- **Done when:** a build charges its officer cost, and the team's officers and crew grow, each by the
+  recovered rule. Checking the game needs an install.
+- **Depends on:** M6.
+- **Investigate:** the officers of the ship code 0x462d80–0x469a40, the `Starbase` reader 0x457010, and the
+  `UpgradeClass` reader 0x46c370.
+
+### M8 Tech tree and research
+
+M8 enforces the tech tree that the install defines, and adds research.
+
+- **Runnable mode:** the game of M7, where a person orders a research station to research.
+- **Done when:** a build whose prerequisite is missing does not start, and a researched upgrade changes the
+  units it applies to. Checking the game needs an install.
+- **Depends on:** M7.
+- **Investigate:** the tech tree of 0x446d70–0x44a7e0, the research of 0x454970–0x45fb80, and the readers
+  0x4408b0 (`techlvl_odf`), 0x456580 (`ResearchPodClass`), and 0x456770 (`ResearchStationClass`).
+
+### M9 Fog of war
+
+M9 hides from each team what its units do not see.
+
+- **Runnable mode:** the game of M8, shown as one team sees it.
+- **Done when:** a unit outside the sight of every unit of the viewing team is hidden, and it shows once a
+  unit of that team sees it. Checking the game needs an install.
+- **Depends on:** M8.
+- **Investigate:** the fog of war, shroud, cloak fog, and scan grid of 0x446d70–0x44a7e0, and the cloaking
+  of 0x462d80–0x469a40.
+
+### M10 AI team
+
+M10 adds an [AI team](https://github.com/Bomret/open-armada/blob/main/CONTEXT.md#combat) that builds, expands, and attacks.
+
+- **Runnable mode:** a game in which an AI team plays one team.
+- **Done when:** the AI team builds mining stations and shipyards, mines dilithium, builds warships, and
+  attacks the units of the person's team. Checking the game needs an install.
+- **Depends on:** M9.
+- **Investigate:** the strategic AI 0x401570–0x4233b0 and the starbase AI 0x430710–0x436000.
+
+### M11 Skirmish release
+
+M11 completes the [skirmish release](https://github.com/Bomret/open-armada/blob/main/CONTEXT.md#roadmap).
+
+- **Runnable mode:** a skirmish started from the command line, which names the map, the person's race, and
+  the AI team's race, on the stand-in interface.
+- **Done when:** a person starts a skirmish on a stock multiplayer map from the command line and plays it to
+  a win or a loss. Checking the game needs an install.
+- **Depends on:** M10.
+- **Investigate:** the game events of 0x43d160–0x4434d0.
+
+## After the release
+
+The roadmap plans this work after the skirmish release:
+
+- **The original's interface:** the original's panels and shell menus in place of the stand-in interface.
+  Depends on M11.
+- **The campaign missions:** the original's missions. Depends on M11 and the original's interface.
+
+## Non-goals
+
+The roadmap excludes these goals:
+
+- **Deferred:** network multiplayer. No milestone plans it until the skirmish release and the campaign
+  missions stand.
+- **Deferred:** layered libraries with paired test projects
+  ([open-settlers ADR 0017](https://github.com/Bomret/open-settlers/blob/main/docs/adr/0017-install-data-enters-through-import-ports.md),
+  [open-settlers ADR 0019](https://github.com/Bomret/open-settlers/blob/main/docs/adr/0019-each-library-pairs-with-its-own-tests-and-publishes-its-api.md)),
+  until the simulation outgrows the single project.
+- **Deferred:** focused tests by mapping, repository guard tests, code style in the build, and the hygiene
+  batch. Each is its own small plan between milestones.
+- **Excluded:** dates.

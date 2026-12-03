@@ -152,3 +152,12 @@ without capturing it, and the crew it cannot hold goes into the team's crew pool
 time. Each unit has special energy that the weapons spend. Each running weapon shows its beam model and plays its
 fire sound. Play scripts order a weapon with the `special` step and read the energy, the pool, and the race with
 `expect`. The rules are in [Combat rules](Combat-rules).
+
+## Special weapons left out and reported
+
+The map sandbox reads a weapon with `special = 1` as a special weapon whatever its class label. It runs two, the Borg
+Holding Beam and Auto-Assimilator. Every other special weapon, such as the Vor'cha's poleron, is left out of its unit's
+weapons and reported once in the run log, naming the weapon and the units that carry it. The unit fights with its other
+weapons. The roadmap adds the parallel track M3b, which builds the other special weapons one family at a time from the
+[M3b scope](https://github.com/Bomret/open-armada/blob/main/docs/milestones/m3b-special-weapons.md). The rules are in
+[Combat rules](Combat-rules).
